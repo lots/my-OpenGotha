@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+data/
+.npm-cache/
+.electron-cache/
+smoke.png
+*.log
+.DS_Store
+Thumbs.db

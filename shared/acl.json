@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "roles": [
+    {
+      "id": "admin",
+      "name": "Admin",
+      "description": "Full control; manages users, roles and capabilities.",
+      "rank": 60
+    },
+    {
+      "id": "organiser",
+      "name": "Organiser",
+      "description": "Runs the tournament: players, pairing, results, publishing.",
+      "rank": 50
+    },
+    {
+      "id": "judge",
+      "name": "Judge",
+      "description": "Assists with pairings and result corrections.",
+      "rank": 40
+    },
+    {
+      "id": "coach",
+      "name": "Coach",
+      "description": "Read-only access to draws, results and player profiles.",
+      "rank": 30
+    },
+    {
+      "id": "player",
+      "name": "Player",
+      "description": "Read-only access to draws, results and player profiles.",
+      "rank": 20
+    },
+    {
+      "id": "fan",
+      "name": "Fan",
+      "description": "Least privilege: read-only results and player biographies.",
+      "rank": 10
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "view_players",
+      "group": "Viewing",
+      "name": "View players",
+      "description": "Player list and biography."
+    },
+    {
+      "id": "view_player_private",
+      "group": "Viewing",
+      "name": "View private player data",
+      "description": "PIN, licence and contact details."
+    },
+    {
+      "id": "view_pairings",
+      "group": "Viewing",
+      "name": "View pairings",
+      "description": "Boards for every round."
+    },
+    {
+      "id": "view_results",
+      "group": "Viewing",
+      "name": "View results",
+      "description": "Game results per round."
+    },
+    {
+      "id": "view_standings",
+      "group": "Viewing",
+      "name": "View standings",
+      "description": "Ranking tables and the projector window."
+    },
+    {
+      "id": "view_audit",
+      "group": "Viewing",
+      "name": "View audit log",
+      "description": "Recent activity shown in Settings."
+    },
+    {
+      "id": "edit_players",
+      "group": "Editing",
+      "name": "Edit players",
+      "description": "Add, edit and remove players."
+    },
+    {
+      "id": "import_players",
+      "group": "Editing",
+      "name": "Import player lists",
+      "description": "Import EGF, FFG or AGA databases."
+    },
+    {
+      "id": "edit_settings",
+      "group": "Editing",
+      "name": "Edit tournament settings",
+      "description": "Setup parameters, categories and placement criteria."
+    },
+    {
+      "id": "run_pairing",
+      "group": "Editing",
+      "name": "Run pairing",
+      "description": "Pair and re-pair rounds."
+    },
+    {
+      "id": "edit_results",
+      "group": "Editing",
+      "name": "Edit results",
+      "description": "Enter and correct game results."
+    },
+    {
+      "id": "publish",
+      "group": "Editing",
+      "name": "Publish and export",
+      "description": "HTML, CSV, federation exports and printing."
+    },
+    {
+      "id": "save_tournament",
+      "group": "Editing",
+      "name": "Create and save tournaments",
+      "description": "Start new tournaments and save files."
+    },
+    {
+      "id": "manage_users",
+      "group": "Administration",
+      "name": "Manage users",
+      "description": "Create users, reset passwords and assign roles."
+    },
+    {
+      "id": "manage_roles",
+      "group": "Administration",
+      "name": "Manage role capabilities",
+      "description": "Turn capabilities on or off for each role."
+    },
+    {
+      "id": "manage_tournament_access",
+      "group": "Tournament",
+      "name": "Manage tournament access",
+      "description": "Assign judges and approve player entries for a tournament."
+    },
+    {
+      "id": "manage_teams",
+      "group": "Tournament",
+      "name": "Manage teams",
+      "description": "Create teams and assign coaches and players."
+    },
+    {
+      "id": "manage_own_team",
+      "group": "Tournament",
+      "name": "Manage own team",
+      "description": "Add or remove players in a team you coach."
+    },
+    {
+      "id": "request_entry",
+      "group": "Tournament",
+      "name": "Request tournament entry",
+      "description": "Ask the organiser to be entered in a tournament."
+    }
+  ],
+  "defaults": {
+    "admin": ["*"],
+    "organiser": [
+      "view_players",
+      "view_player_private",
+      "view_pairings",
+      "view_results",
+      "view_standings",
+      "view_audit",
+      "edit_players",
+      "import_players",
+      "edit_settings",
+      "run_pairing",
+      "edit_results",
+      "publish",
+      "save_tournament",
+      "manage_tournament_access",
+      "manage_teams",
+      "request_entry"
+    ],
+    "judge": [
+      "view_players",
+      "view_player_private",
+      "view_pairings",
+      "view_results",
+      "view_standings",
+      "edit_players",
+      "run_pairing",
+      "edit_results",
+      "save_tournament"
+    ],
+    "coach": [
+      "view_players",
+      "view_pairings",
+      "view_results",
+      "view_standings",
+      "manage_own_team",
+      "request_entry"
+    ],
+    "player": ["view_players", "view_pairings", "view_results", "view_standings", "request_entry"],
+    "fan": ["view_players", "view_results", "view_standings"]
+  },
+  "initialUsers": {
+    "admin": { "role": "admin", "displayName": "Administrator" },
+    "organiser": { "role": "organiser", "displayName": "Organiser" },
+    "judge": { "role": "judge", "displayName": "Judge" },
+    "coach": { "role": "coach", "displayName": "Coach" },
+    "player": { "role": "player", "displayName": "Player" }
+  },
+  "requestableRoles": ["organiser", "judge", "coach", "player"]
+}

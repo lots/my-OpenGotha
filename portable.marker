@@ -1,0 +1,3 @@
+OpenGotha portable root.
+This marker file tells the application where the USB copy begins, so that the
+data/ folder travels with it and no absolute path is ever stored.

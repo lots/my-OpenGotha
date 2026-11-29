@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>my-OpenGotha</title>
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">碁</span>
+          <div>
+            <h1>my-OpenGotha</h1>
+            <p class="brand-sub" id="tournament-name">No tournament open</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill" id="mode-pill" title="Where settings and saves are stored">portable</span>
+          <button class="user-chip" id="user-chip" type="button" title="Sign in">Fan</button>
+          <button class="btn btn-ghost btn-icon" id="btn-undo" type="button" title="Undo" aria-label="Undo" disabled>↶</button>
+          <button class="btn btn-ghost btn-icon" id="btn-redo" type="button" title="Redo" aria-label="Redo" disabled>↷</button>
+          <button class="btn btn-ghost" id="btn-open" type="button" data-i18n="top.open">Open…</button>
+          <button class="btn btn-primary" id="btn-new" type="button" data-i18n="top.new">New tournament</button>
+        </div>
+      </header>
+
+      <nav class="sidebar" aria-label="Main sections">
+        <button class="nav-item is-active" data-view="setup" type="button"><span data-i18n="nav.setup">Setup</span><kbd>1</kbd></button>
+        <button class="nav-item" data-view="players" type="button"><span data-i18n="nav.players">Players</span><kbd>2</kbd></button>
+        <button class="nav-item" data-view="pairings" type="button"><span data-i18n="nav.pairings">Pairings</span><kbd>3</kbd></button>
+        <button class="nav-item" data-view="results" type="button"><span data-i18n="nav.results">Results</span><kbd>4</kbd></button>
+        <button class="nav-item" data-view="standings" type="button"><span data-i18n="nav.standings">Standings</span><kbd>5</kbd></button>
+        <button class="nav-item" data-view="publish" type="button"><span data-i18n="nav.publish">Publish</span><kbd>6</kbd></button>
+        <button class="nav-item" data-view="tournament" type="button" hidden><span data-i18n="nav.tournament">Tournament</span><kbd>8</kbd></button>
+        <button class="nav-item" data-view="admin" type="button" hidden><span data-i18n="nav.admin">Admin</span><kbd>7</kbd></button>
+        <div class="sidebar-foot">
+          <button class="nav-item nav-settings" data-view="settings" type="button"><span data-i18n="nav.settings">Settings</span></button>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+        </div>
+      </nav>
+
+      <main class="content" id="content" tabindex="-1"></main>
+
+      <footer class="statusbar">
+        <span id="status-text">Ready</span>
+        <span class="status-right" id="status-right"></span>
+      </footer>
+    </div>
+
+    <div id="modal-root"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

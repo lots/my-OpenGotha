@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>my-OpenGotha — projector</title>
+    <link rel="stylesheet" href="./css/app.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: #0a0d10;
+      }
+
+      .proj {
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        height: 100vh;
+        padding: 18px 26px 10px;
+        gap: 10px;
+      }
+
+      .proj-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .proj-head h1 {
+        margin: 0;
+        font-size: 34px;
+        letter-spacing: -0.02em;
+      }
+
+      .proj-head p {
+        margin: 2px 0 0;
+        color: var(--text-muted);
+        font-size: 16px;
+      }
+
+      .proj-clock {
+        font-family: var(--mono);
+        font-size: 22px;
+        color: var(--text-faint);
+      }
+
+      .proj-tabs {
+        display: flex;
+        gap: 8px;
+      }
+
+      .proj-tabs button {
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-muted);
+        border-radius: 999px;
+        padding: 7px 18px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      .proj-tabs button.is-active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+      }
+
+      .proj-body {
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .proj table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 21px;
+      }
+
+      .proj th {
+        text-align: left;
+        font-size: 12px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+        padding: 6px 12px;
+      }
+
+      .proj td {
+        padding: 7px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .proj td.num,
+      .proj th.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .proj .place {
+        color: var(--gold);
+        font-weight: 700;
+      }
+
+      .proj .rank {
+        color: var(--text-faint);
+        font-size: 15px;
+      }
+
+      .proj table.compact {
+        font-size: 14px;
+      }
+
+      .proj table.compact td {
+        padding: 2px 10px;
+      }
+
+      .proj table.compact th {
+        padding: 3px 10px;
+      }
+
+      .proj-empty {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        color: var(--text-faint);
+        font-size: 22px;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .proj-body {
+          animation: fade 160ms ease;
+        }
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0.5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="proj">
+      <header class="proj-head">
+        <div>
+          <h1 id="proj-title">my-OpenGotha</h1>
+          <p id="proj-sub">No tournament</p>
+        </div>
+        <div class="proj-clock" id="proj-clock"></div>
+      </header>
+      <nav class="proj-tabs">
+        <button type="button" data-tab="standings" class="is-active">Standings</button>
+        <button type="button" data-tab="pairings">Pairings</button>
+      </nav>
+      <main class="proj-body" id="proj-body"></main>
+    </div>
+    <script src="./projector.js"></script>
+  </body>
+</html>
