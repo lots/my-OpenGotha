@@ -85,7 +85,7 @@ cpSync(path.join(root, 'electron'), path.join(appDir, 'electron'), { recursive: 
 if (existsSync(path.join(root, 'shared'))) {
   cpSync(path.join(root, 'shared'), path.join(appDir, 'shared'), { recursive: true });
 }
-for (const extra of ['LICENSE', 'README.md']) {
+for (const extra of ['LICENSE', 'NOTICE', 'README.md']) {
   const from = path.join(root, extra);
   if (existsSync(from)) cpSync(from, path.join(outDir, extra));
 }

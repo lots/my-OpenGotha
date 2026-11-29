@@ -18,7 +18,7 @@
 >   this code as a workbench: features may be incomplete or break, and changes
 >   are not reviewed by anyone.
 > - **Licensing:** GPL-3.0-or-later, matching the original. Original OpenGotha
->   © Luc Vannier. See [`LICENSE`](LICENSE).
+>   © Luc Vannier. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 > - **No warranty.** Always keep the original tournament file until you have
 >   verified the round-trip.
 
@@ -220,6 +220,8 @@ That is P7 in `docs/PLAN.md`.
   original work, the documented file format and the reference behaviour.
 - This reimplementation is GPL-3.0-or-later, matching the original. Original
   © Luc Vannier; the reimplementation code © 2026 my-OpenGotha contributors.
+  See [`LICENSE`](LICENSE) for the full text and [`NOTICE`](NOTICE) for the
+  credit and bundled-component notices.
 - This project is an independent reimplementation and is **not affiliated with
   or endorsed by** the original author. Use the original OpenGotha for real
   events.

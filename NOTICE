@@ -1,0 +1,32 @@
+my-OpenGotha — credits and notices
+==================================
+
+my-OpenGotha is a personal study fork / independent reimplementation of
+OpenGotha, the Go tournament manager by Luc Vannier. It is a test of concept,
+kept for own study. It is not a maintained release, and it is not affiliated
+with or endorsed by the original author.
+
+Original OpenGotha
+------------------
+  Copyright (C) Luc Vannier
+  License: GPL-3.0
+  https://github.com/lucvannier/opengotha
+
+  All credit for the original program, its rules, pairing and standings model,
+  XML tournament format and UI ideas belongs to the original author. For a real
+  tournament, use the original OpenGotha, not this fork.
+
+my-OpenGotha reimplementation
+-----------------------------
+  Copyright (C) 2026 my-OpenGotha contributors
+  License: GPL-3.0-or-later (see LICENSE)
+  https://github.com/lots/my-OpenGotha
+
+Bundled third-party components
+------------------------------
+  - Electron (MIT) — https://github.com/electron/electron
+  - Chromium (BSD-style licenses) — see LICENSES.chromium.html in the build
+  - edmonds-blossom (MIT, Matt Krick; port of Joris van Rantwijk's mwmatching)
+    — app/js/vendor/blossom.js, see blossom.LICENSE
+  - sql.js (MIT, SQLite compiled to WebAssembly) — electron/vendor, see
+    sql.js.LICENSE
